@@ -1,5 +1,7 @@
 # Wiki for `pagopa-fdr`!
 
+> [!NOTE]
+> We excluded the returns and certain `alternatives` for the sake of brevity.# ## 
 ### Create Flow by PSP
 
 ```mermaid
