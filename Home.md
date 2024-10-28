@@ -32,7 +32,7 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     autonumber
-    PSP->>FDR3: POST /pust (Add payment to flow)
+    PSP->>FDR3: POST /publish (Add payment to flow)
     FDR3-->FDR3: validate the publish request (with apiconfig cache)
     FDR3->>Mongo: find in fdr_insert (404 not found if the flow doesn't exist)
     FDR3-->FDR3: validate the status of the flow
