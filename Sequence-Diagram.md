@@ -1,6 +1,10 @@
 
+Upon startup, the application retrieves the cache from `ApiConfig Cache`.
+
 > [!NOTE]
-> We excluded the returns and certain `alternatives` for the sake of brevity.# ## 
+> We excluded the returns and certain `alternatives` for the sake of shortness.
+
+
 ### Create Flow by PSP
 
 ```mermaid
