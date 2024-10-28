@@ -1,5 +1,9 @@
 # Wiki for `pagopa-fdr`!
 
+<img width="954" alt="image" src="https://github.com/user-attachments/assets/b4f15740-1d79-400f-bcde-4eaf80de4f6f">
+
+
+
 ## Mongo DB Documents
 
 
