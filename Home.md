@@ -11,3 +11,17 @@ sequenceDiagram
     FDR3->>Event Hub RE: save the flow EH RE
 
 ```
+
+# Add payments to a flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    PSP->>FDR3: PUT /payment-add (Add payment to flow)
+    FDR3-->FDR3: validate the flow (with apiconfig cache)
+    FDR3->>Mongo: find in fdr_insert (404 not found if the flow doesn't exist)
+    FDR3->>Mongo: find in fdr_payment_insert (find duplicates)
+    FDR3-->FDR3: validate the indexes
+    FDR3->>Mongo: save the list of payments in fdr_payment_insert      
+```
+
