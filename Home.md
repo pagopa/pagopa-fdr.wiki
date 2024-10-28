@@ -27,3 +27,28 @@ sequenceDiagram
     FDR3->>Mongo: save the list of payments in fdr_payment_insert      
 ```
 
+### Publish the Flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    PSP->>FDR3: POST /pust (Add payment to flow)
+    FDR3-->FDR3: validate the publish request (with apiconfig cache)
+    FDR3->>Mongo: find in fdr_insert (404 not found if the flow doesn't exist)
+    FDR3-->FDR3: validate the status of the flow
+    FDR3-->FDR3: validate the total of the flow
+    FDR3-->FDR3: validate the sum of the flow
+    FDR3->>Mongo: find in fdr_payment_insert the list of the payments
+    FDR3->>Mongo: save in fdr_payment_publish the list of the payments
+    FDR3->>Blob Storage History: save the zip with the fdr and all its payments
+    FDR3->>Mongo: save in fdr_publish the flow with the link of the zip
+    FDR3->>Table Storage History: save in fdrpublish table the flow
+    FDR3->>Table Storage History: save in fdrpaymentpublish table the payments of the flow
+    FDR3->>Mongo: delete the flow from fdr_insert
+    FDR3->>Mongo: delete the payments from fdr_payment_insert
+    alt is NOT internal
+    FDR->>Conversion Queue: send the flow to the flowidsendqueue
+    end
+    FDR3->>Blob Storage RE: save the flow Blob Storage RE
+    FDR3->>Event Hub RE: save the flow EH RE
+```
