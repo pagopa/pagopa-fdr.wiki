@@ -122,3 +122,14 @@ sequenceDiagram
     FDR1->>EH QI Flow: save event
     FDR1->>EH QI IUV: save event
 ```
+
+
+### FDR1 notify by json-to-xml
+```mermaid
+sequenceDiagram
+    Technical Support->>FDR1: GET getAllRevisionFdr
+    FDR1->>Postgres: find xml
+    FDR1->>EH RE: save event
+    FDR1->>EH QI Flow: save event
+    FDR1->>EH QI IUV: save event
+```
