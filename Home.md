@@ -78,11 +78,33 @@ sequenceDiagram
     FDR3->>Event Hub RE: save the flow EH RE
 ```
 
-### EC Get All Published
+### EC Get Paginated Published FDR
 ```mermaid
 sequenceDiagram
     autonumber
     EC->>FDR3: GET /fdrs (get all published)
-    FDR3-->FDR3: validate the flow (with apiconfig cache)
+    FDR3-->FDR3: validate the request (with apiconfig cache)
     FDR3->>Mongo: find all in fdr_publish
+    FDR3->>Mongo: page count fdr_publish
+    FDR3->>Mongo: tot elements fdr_publish
+```
+
+### EC Get A Published FDR
+```mermaid
+sequenceDiagram
+    autonumber
+    EC->>FDR3: GET /fdrs (get all published)
+    FDR3-->FDR3: validate the request (with apiconfig cache)
+    FDR3->>Mongo: find in fdr_publish
+```
+
+### EC Get Paginated Payments
+```mermaid
+sequenceDiagram
+    autonumber
+    EC->>FDR3: GET /payments
+    FDR3-->FDR3: validate the request (with apiconfig cache)
+    FDR3->>Mongo: find in fdr_payment_publish
+    FDR3->>Mongo: page count fdr_payment_publish
+    FDR3->>Mongo: tot elements fdr_payment_publish
 ```
