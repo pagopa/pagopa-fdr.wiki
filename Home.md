@@ -34,6 +34,7 @@ sequenceDiagram
     FDR3-->FDR3: validate the flow (with apiconfig cache)
     FDR3->>Mongo: find in fdr_insert (409 if already exists)
     FDR3->>Mongo: find in fdr_publish (get revision number)
+    FDR3->>Mongo: save in fdr_insert
     FDR3->>Blob Storage RE: save the flow Blob Storage RE
     FDR3->>Event Hub RE: save the flow EH RE
 
