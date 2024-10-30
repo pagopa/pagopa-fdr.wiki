@@ -118,4 +118,7 @@ sequenceDiagram
     FDR1->>FDR3: GET /payments
     FDR1-->FDR1: map to enitity
     FDR1->>Postgres: save on DB
+    FDR1->>EH RE: save event
+    FDR1->>EH QI Flow: save event
+    FDR1->>EH QI IUV: save event
 ```
