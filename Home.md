@@ -124,7 +124,7 @@ sequenceDiagram
 ```
 
 
-### FDR1 notify by json-to-xml
+### Tech Supp get xml from FDR1
 ```mermaid
 sequenceDiagram
     Technical Support->>FDR1: GET getAllRevisionFdr
