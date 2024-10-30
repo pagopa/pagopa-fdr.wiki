@@ -109,3 +109,13 @@ sequenceDiagram
     FDR3->>Mongo: page count fdr_payment_publish
     FDR3->>Mongo: tot elements fdr_payment_publish
 ```
+
+### FDR1 notify by json-to-xml
+```mermaid
+sequenceDiagram
+    JSON to XML - fn->>FDR1: POST /notify
+    FDR1->>FDR3: GET /fdr
+    FDR1->>FDR3: GET /payments
+    FDR1-->FDR1: map to enitity
+    FDR1->>Postgres: save on DB
+```
