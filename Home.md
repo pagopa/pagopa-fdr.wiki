@@ -65,18 +65,23 @@ sequenceDiagram
     FDR3-->FDR3: validate the total of the flow
     FDR3-->FDR3: validate the sum of the flow
     FDR3->>Mongo: find in fdr_payment_insert the list of the payments
+    par parallel batch saving
     FDR3->>Mongo: save in fdr_payment_publish the list of the payments
+    end
     FDR3->>Blob Storage History: save the zip with the fdr and all its payments
     FDR3->>Mongo: save in fdr_publish the flow with the link of the zip
-    FDR3->>Table Storage History: save in fdrpublish table the flow
-    FDR3->>Table Storage History: save in fdrpaymentpublish table the payments of the flow
-    FDR3->>Mongo: delete the flow from fdr_insert
-    FDR3->>Mongo: delete the payments from fdr_payment_insert
+    FDR3-->>PSP: response
+    critical asynchronous operations
+    FDR3-)Table Storage History: save in fdrpublish table the flow
+    FDR3-)Table Storage History: save in fdrpaymentpublish table the payments of the flow
+    FDR3-)Mongo: delete the flow from fdr_insert
+    FDR3-)Mongo: delete the payments from fdr_payment_insert
     alt is NOT internal
-    FDR3->>Conversion Queue: send the flow to the flowidsendqueue
+    FDR3-)Conversion Queue: send the flow to the flowidsendqueue
     end
-    FDR3->>Blob Storage RE: save the flow Blob Storage RE
-    FDR3->>Event Hub RE: save the flow EH RE
+    FDR3-)Blob Storage RE: save the flow Blob Storage RE
+    FDR3-)Event Hub RE: save the flow EH RE
+    end
 ```
 
 ### EC Get Paginated Published FDR
