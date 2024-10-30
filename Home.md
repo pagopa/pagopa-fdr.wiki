@@ -72,7 +72,7 @@ sequenceDiagram
     FDR3->>Mongo: delete the flow from fdr_insert
     FDR3->>Mongo: delete the payments from fdr_payment_insert
     alt is NOT internal
-    FDR->>Conversion Queue: send the flow to the flowidsendqueue
+    FDR3->>Conversion Queue: send the flow to the flowidsendqueue
     end
     FDR3->>Blob Storage RE: save the flow Blob Storage RE
     FDR3->>Event Hub RE: save the flow EH RE
